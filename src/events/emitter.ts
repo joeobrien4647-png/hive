@@ -1,21 +1,4 @@
-// TODO: Replace inline types with imports from '../types' once available
-// import type { HiveEvent, HiveEventType } from '../types';
-
-/** Event types emitted during agent lifecycle */
-export type HiveEventType =
-  | 'run:start'
-  | 'run:complete'
-  | 'run:error'
-  | 'tool:start'
-  | 'tool:complete'
-  | 'tool:error';
-
-/** Base event shape for all Hive events */
-export interface HiveEvent {
-  type: HiveEventType;
-  timestamp: string;
-  [key: string]: unknown;
-}
+import type { HiveEvent, HiveEventType } from '../types';
 
 type EventListener = (event: HiveEvent) => void;
 
