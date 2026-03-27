@@ -1,0 +1,53 @@
+{
+  "name": "@hive-agents/core",
+  "version": "0.1.0",
+  "description": "AI agent orchestration engine — Kubernetes for AI agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./providers/claude": {
+      "import": "./dist/providers/claude.js",
+      "types": "./dist/providers/claude.d.ts"
+    },
+    "./providers/ollama": {
+      "import": "./dist/providers/ollama.js",
+      "types": "./dist/providers/ollama.d.ts"
+    },
+    "./storage/sqlite": {
+      "import": "./dist/storage/sqlite.js",
+      "types": "./dist/storage/sqlite.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["ai", "agents", "orchestration", "llm", "claude", "ollama"],
+  "license": "MIT",
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": ">=0.30.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": { "optional": true }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
